@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Professional GPA & CGPA Calculator</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/4.0.2/tesseract.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="app-wrapper">
+  <div class="app-card">
+
+    <h1>🎓 GPA & CGPA Calculator</h1>
+    <p class="subtitle">Upload result image / PDF or enter manually</p>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="active" onclick="showTab('upload', this)">📄 Upload Result</button>
+      <button onclick="showTab('manual', this)">✍️ Manual Entry</button>
+    </div>
+
+    <!-- Upload -->
+    <div id="upload" class="tab-content">
+      <input type="file" id="fileUpload" accept=".pdf,image/*" multiple>
+      <br>
+      <button class="primary" onclick="processFiles()">Analyze Result</button>
+    </div>
+
+    <!-- Manual -->
+    <div id="manual" class="tab-content hidden">
+      <div id="semesters"></div>
+      <button class="secondary" onclick="addSemester()">➕ Add Semester</button>
+      <button class="primary" onclick="calculateAll()">📊 Calculate GPA & CGPA</button>
+    </div>
+
+    <div id="output"></div>
+
+    <footer>✔ Done by <b>Gulu Gulae</b></footer>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
